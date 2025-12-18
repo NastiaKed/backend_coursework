@@ -79,3 +79,32 @@ class RestaurantDetailsResponse(BaseModel):
         from_attributes = True
 
 
+class CartItemResponse(BaseModel):
+    cart_item_id: int
+    dish_id: int
+    dish_name: str
+    dish_price: float
+    quantity: int
+
+    class Config:
+        from_attributes = True
+
+
+class OrderItemResponse(BaseModel):
+    dish_id: int
+    dish_name: str
+    quantity: int
+    price: float
+
+    class Config:
+        from_attributes = True
+
+
+class OrderResponse(BaseModel):
+    id: int
+    created_at: datetime
+    total: float
+    items: list[OrderItemResponse]
+
+    class Config:
+        from_attributes = True
