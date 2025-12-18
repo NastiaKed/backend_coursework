@@ -79,6 +79,39 @@ class RestaurantDetailsResponse(BaseModel):
         from_attributes = True
 
 
+class RestaurantAdminUpdate(BaseModel):
+    name: Optional[str] = None
+    description: Optional[str] = None
+    image_url: Optional[str] = None
+    rating: Optional[float] = None
+    delivery_time: Optional[int] = None
+    delivery_fee: Optional[float] = None
+    min_order: Optional[float] = None
+    distance: Optional[float] = None
+    is_active: Optional[int] = None
+
+
+class RestaurantAdminResponse(BaseModel):
+    id: int
+    name: str
+    description: Optional[str]
+    image_url: Optional[str]
+    rating: float
+    delivery_time: Optional[int]
+    delivery_fee: float
+    min_order: float
+    distance: float
+    is_active: int
+
+    class Config:
+        from_attributes = True
+
+class AddToCartRequest(BaseModel):
+    user_id: int
+    dish_id: int
+    quantity: int = 1
+
+
 class CartItemResponse(BaseModel):
     cart_item_id: int
     dish_id: int
